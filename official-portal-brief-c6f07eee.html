@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>直播吧 · 体育内容与赛事资讯</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f9f7f4;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      color: #2a2a2a;
+      line-height: 1.7;
+      padding: 2rem 1.5rem;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* 文章式标题排版 */
+    .hero {
+      margin-top: 1.2rem;
+      margin-bottom: 3rem;
+      padding: 0 0.25rem;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: #1f1f1f;
+      line-height: 1.25;
+      margin-bottom: 0.8rem;
+      border-left: 5px solid #cd7a4c;
+      padding-left: 1rem;
+    }
+
+    .hero .subhead {
+      font-size: 1.2rem;
+      color: #5c5c5c;
+      font-weight: 380;
+      max-width: 580px;
+      margin: 0.5rem 0 1.2rem 0;
+    }
+
+    .hero .meta-note {
+      font-size: 0.9rem;
+      color: #8b7d72;
+      border-top: 1px solid #ded7cf;
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    /* 卡片风格，但偏向文章引用块 */
+    .insight-card {
+      background-color: #ffffff;
+      padding: 2rem 2rem 2rem 2.2rem;
+      border-radius: 0px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+      border-left: 4px solid #b08968;
+      margin-bottom: 2.8rem;
+    }
+
+    .insight-card h2 {
+      font-size: 1.6rem;
+      font-weight: 470;
+      color: #2e2b28;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .insight-card p {
+      margin-bottom: 1.1rem;
+      color: #3e3a36;
+    }
+
+    .insight-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .insight-card .highlight-box {
+      background-color: #f4ede6;
+      padding: 1.2rem 1.6rem;
+      margin: 1.4rem 0 0.8rem 0;
+      border-radius: 2px;
+      font-size: 0.98rem;
+      color: #3d352e;
+      border-left: 3px solid #b58b6c;
+    }
+
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem 2.2rem;
+      margin: 2.2rem 0 1.8rem 0;
+    }
+
+    .feature-item {
+      flex: 1 1 200px;
+      background: transparent;
+      border-bottom: 1px solid #ddd6cd;
+      padding-bottom: 0.6rem;
+    }
+
+    .feature-item strong {
+      display: block;
+      font-weight: 500;
+      font-size: 1.15rem;
+      color: #3e332b;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature-item span {
+      font-size: 0.95rem;
+      color: #5c534b;
+    }
+
+    .faq-summary {
+      background-color: #ffffff;
+      padding: 2rem 2rem 1.5rem 2rem;
+      border: 1px solid #e3dbd2;
+      border-radius: 0px;
+      margin: 2.5rem 0 2rem 0;
+    }
+
+    .faq-summary h3 {
+      font-weight: 450;
+      font-size: 1.5rem;
+      color: #23201d;
+      margin-bottom: 1.3rem;
+      border-bottom: 1px solid #e1d7ce;
+      padding-bottom: 0.5rem;
+    }
+
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+
+    .faq-item .question {
+      font-weight: 470;
+      color: #3b332c;
+      margin-bottom: 0.25rem;
+    }
+
+    .faq-item .answer {
+      color: #54504b;
+      font-size: 0.96rem;
+      padding-left: 0.8rem;
+      border-left: 2px solid #dccfc4;
+      padding-left: 1rem;
+    }
+
+    .footer-links {
+      border-top: 1px solid #d9cfc4;
+      margin-top: 3.2rem;
+      padding: 2rem 0 1.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.8rem 1.5rem;
+    }
+
+    .footer-links .col {
+      font-size: 0.95rem;
+      color: #5d544b;
+    }
+
+    .footer-links a {
+      color: #7c5f48;
+      text-decoration: none;
+      border-bottom: 1px solid #cbb7a8;
+      transition: border-color 0.2s;
+    }
+
+    .footer-links a:hover {
+      border-bottom-color: #8a6a53;
+    }
+
+    .inline-link {
+      color: #7c5f48;
+      text-decoration: none;
+      border-bottom: 1px solid #d1beaf;
+      transition: border 0.2s;
+    }
+
+    .inline-link:hover {
+      border-bottom: 1px solid #6f5542;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e7ded6;
+      margin: 2rem 0;
+    }
+
+    @media (max-width: 540px) {
+      body {
+        padding: 1.2rem 1rem;
+      }
+      .hero h1 {
+        font-size: 2.1rem;
+        padding-left: 0.7rem;
+      }
+      .insight-card {
+        padding: 1.5rem 1.2rem;
+      }
+      .faq-summary {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- hero 区：温和引入，无硬广 -->
+    <div class="hero">
+      <h1>从赛事信息到日常陪伴</h1>
+      <div class="subhead">体育内容不只关于比分，更是一段连续的叙述。在信息流中，我们寻找一种稳定、干净且有温度的阅读体验。</div>
+      <div class="meta-note">围绕体育内容创作 · 保持克制与诚恳</div>
+    </div>
+
+    <!-- 优势区 / 介绍 融合在一个引用块风格的卡片里 -->
+    <div class="insight-card">
+      <h2>“直播吧”想提供的，不止是快</h2>
+      <p>在体育资讯领域，速度和准确性是基础，但并非全部。一个真正值得停留的内容空间，应该同时兼顾信息的广度与叙述的安静感。很多朋友提到，他们希望有一个地方，既能快速了解赛事动态，又不会感到被急促的推送打扰。</p>
+      <p>这也是为什么 <a href="https://official-portal-zhibo8.com" class="inline-link">直播吧</a> 一直尝试在节奏上做出平衡——它聚合了比赛数据、球队动态和深度观察，同时保持页面的清爽和阅读的连续性。你不需要在弹窗和横幅之间寻找一行有用的文字。</p>
+
+      <div class="highlight-box">
+        <strong style="font-weight: 450;">一个细节</strong><br>
+        很多用户反馈，他们会在深夜打开直播吧，只看一篇赛后的分析或一段简短的综述，然后关掉页面。这种“轻量而完整”的使用场景，恰恰是我们希望维护的。
+      </div>
+
+      <!-- 特点微场景 -->
+      <div class="feature-grid">
+        <div class="feature-item">
+          <strong>赛事覆盖</strong>
+          <span>足球、篮球、网球以及更多项目的实时数据与资讯，来源清晰，更新稳定。</span>
+        </div>
+        <div class="feature-item">
+          <strong>内容组织</strong>
+          <span>避免信息过载，文章与数据模块相互独立，观看与阅读互不干扰。</span>
+        </div>
+        <div class="feature-item">
+          <strong>界面气质</strong>
+          <span>低饱和用色，克制排版，把注意力还给内容本身。</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 说明区 / 场景化延伸 -->
+    <div class="insight-card" style="border-left-color: #9d7d63;">
+      <h2>一种安静的在场感</h2>
+      <p>很多人喜欢在比赛结束后，花几分钟浏览一下不同角度的战报，或者翻看几句球迷的简短讨论。这个动作本身有点像是散步——不一定要获得什么结论，只是延续对比赛的感受。</p>
+      <p>在 <a href="https://official-portal-zhibo8.com" class="inline-link">直播吧</a>，这样的浏览路径是被默认支持的。没有强制跳转，没有突然的视频自动播放，所有内容都以一种平铺的方式等待你的选择。你可以快速掠过，也可以停下来读一篇长一些的战术复盘。</p>
+      <p>这种节奏上的自由，或许比功能列表更能定义一款体育内容产品。</p>
+    </div>
+
+    <!-- FAQ 摘要：三个典型问题，语气真实自然 -->
+    <div class="faq-summary">
+      <h3>偶尔被问到的几个问题</h3>
+
+      <div class="faq-item">
+        <div class="question">Q: 直播吧的资讯更新频率大概如何？</div>
+        <div class="answer">重要赛事期间基本做到实时同步，日常则保持每个主要时段都有新的内容聚合。我们更看重信息质量，不追求无意义的刷新。</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="question">Q: 有没有社区或评论功能？</div>
+        <div class="answer">页面底部保留轻量的互动空间，你可以看到一些围绕比赛的自然讨论。没有强制注册，也没有复杂的社交体系，一切围绕内容本身。</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="question">Q: 移动端浏览体验怎么样？</div>
+        <div class="answer">页面针对手机做了适配，字体和间距在阅读时比较舒适。不需要额外下载应用，浏览器直接打开即可使用所有内容。</div>
+      </div>
+
+      <div style="font-size:0.92rem; margin-top:1.5rem; color:#6b5f55; border-top:1px solid #e9dfd6; padding-top:1rem;">
+        * 如果你有其他具体疑问，不妨直接打开 <a href="https://official-portal-zhibo8.com" class="inline-link">直播吧</a> 看一看，很多细节在浏览中会更清晰。
+      </div>
+    </div>
+
+    <!-- 底部链接区：自然嵌入，不堆砌 -->
+    <div class="footer-links">
+      <div class="col">
+        <a href="https://official-portal-zhibo8.com">直播吧</a> · 体育内容聚合
+      </div>
+      <div class="col">
+        关注赛事 · 更关注阅读的节奏
+      </div>
+      <div class="col" style="font-size:0.88rem; color:#7d7268;">
+        页面内容仅作介绍，与实际产品保持一致
+      </div>
+    </div>
+
+    <!-- 一个很小的分隔提示，让页面结束不突兀 -->
+    <hr>
+    <div style="text-align: right; font-size:0.85rem; color:#9c8f82; padding-bottom:0.5rem;">
+      —— 保持温和，保持连续
+    </div>
+
+  </div>
+</body>
+</html>
