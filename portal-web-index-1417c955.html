@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>加拿大28 — 知识库入口</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f0f8fb;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1a2e3b;
+      line-height: 1.6;
+      padding: 1.5rem 1rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* 标题系统 */
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #0e3b4a;
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #1a4e5e;
+      margin: 1.2rem 0 0.6rem 0;
+      border-left: 4px solid #2f9e9a;
+      padding-left: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #1d5a6b;
+      margin: 0.5rem 0 0.3rem 0;
+    }
+
+    /* 网格卡片系统 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.4rem;
+      margin: 1.2rem 0 1.8rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(10, 60, 70, 0.07);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      border: 1px solid #d9eef2;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(10, 60, 70, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      display: inline-block;
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+      color: #2f9e9a;
+    }
+
+    .card strong {
+      color: #104f5c;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #def3f0;
+      color: #115e62;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      margin-right: 0.4rem;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* 提示条 / 信息块 */
+    .info-block {
+      background: #ddeff2;
+      border-radius: 20px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.6rem 0;
+      border-left: 6px solid #2f9e9a;
+      font-size: 0.96rem;
+      color: #134652;
+    }
+
+    .info-block strong {
+      color: #0b3b44;
+    }
+
+    .highlight-link {
+      font-weight: 500;
+      color: #0b6b6f;
+      text-decoration: none;
+      border-bottom: 1.5px solid #45b5b0;
+      transition: border-color 0.15s;
+    }
+
+    .highlight-link:hover {
+      border-bottom-color: #1e7a79;
+      color: #07454a;
+    }
+
+    /* 目录感列表 (说明区) */
+    .directory-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.8rem;
+      padding: 0.2rem 0 0.6rem 0;
+    }
+
+    .directory-item {
+      list-style: none;
+      background: white;
+      padding: 0.4rem 1rem 0.4rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #c2e3e6;
+      font-size: 0.9rem;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .directory-item::before {
+      content: "▹";
+      color: #2f9e9a;
+      margin-right: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .faq-mini {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      border-radius: 20px;
+      padding: 0.9rem 1.5rem 1rem;
+      margin: 0.8rem 0;
+      border: 1px solid #c2e3ec;
+    }
+
+    .faq-mini p {
+      margin: 0.3rem 0;
+    }
+
+    .faq-q {
+      font-weight: 600;
+      color: #0c4854;
+    }
+
+    .faq-a {
+      color: #2b4f5a;
+      padding-left: 0.3rem;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, #b6dbe0, transparent);
+      margin: 1.6rem 0 1rem;
+    }
+
+    .footer-note {
+      font-size: 0.85rem;
+      color: #3e6c74;
+      text-align: center;
+      margin-top: 2.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid #bddce2;
+      opacity: 0.75;
+    }
+
+    /* 按钮 (辅助功能) */
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid #3ba6a1;
+      color: #186168;
+      background: transparent;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin: 0.3rem 0.4rem 0.3rem 0;
+      transition: background 0.2s, color 0.2s;
+      cursor: default;
+    }
+
+    .btn-outline:hover {
+      background: #e1f4f2;
+      color: #094a4e;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      body {
+        padding: 0.8rem 0.8rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+      }
+      .card-grid {
+        gap: 1rem;
+      }
+      .card {
+        padding: 1rem 1.2rem;
+      }
+      .directory-item {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+      .info-block {
+        padding: 1rem;
+      }
+    }
+
+    /* 辅助排版 */
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.6rem 1.2rem;
+    }
+
+    .mt-1 {
+      margin-top: 0.6rem;
+    }
+    .mb-1 {
+      margin-bottom: 0.5rem;
+    }
+    .text-small {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- hero 区：简洁标题 + 再次访问视角 -->
+  <header style="margin-bottom: 0.8rem;">
+    <h1>加拿大28 · 知识库</h1>
+    <p style="font-size: 1.05rem; color: #1b4c58; max-width: 680px;">
+      信息聚合与导航入口，适合反复查阅、收藏与持续跟踪。本页整合背景说明、使用提示及相关参考，帮助你更高效地了解<a href="https://portal-web-ca28.com" class="highlight-link">加拿大28</a>的内容生态与更新状态。
+    </p>
+  </header>
+
+  <!-- 说明区：目录感列表 + 简短介绍 -->
+  <section>
+    <h2>📋 内容指引</h2>
+    <div class="directory-list">
+      <span class="directory-item">平台背景</span>
+      <span class="directory-item">数据模块</span>
+      <span class="directory-item">访问常用区</span>
+      <span class="directory-item">关注与收藏</span>
+      <span class="directory-item">参考文档</span>
+      <span class="directory-item">常见问题</span>
+    </div>
+    <p class="text-small" style="color: #28626b; margin-top: 0.2rem;">
+      以下卡片分区覆盖了基础知识、导航建议与反复访问时可能关注的细节。
+    </p>
+  </section>
+
+  <!-- 网格卡片区：特点 + 场景 + 提示融合 -->
+  <div class="card-grid">
+    <!-- 卡片 1：背景与概况 -->
+    <div class="card">
+      <div class="card-icon">📘</div>
+      <h3>背景模块</h3>
+      <p>了解<a href="https://portal-web-ca28.com" class="highlight-link">加拿大28</a>所涉及的内容框架与数据呈现方式。适合首次接触或需要重新熟悉整体逻辑的用户。</p>
+      <div style="margin-top: 0.6rem;">
+        <span class="tag">概览</span>
+        <span class="tag">结构</span>
+        <span class="tag">更新说明</span>
+      </div>
+      <p class="text-small" style="color: #2e6a72; margin-top: 0.5rem;">再次访问时可快速定位到上次关注的板块。</p>
+    </div>
+
+    <!-- 卡片 2：收藏 & 持续关注 -->
+    <div class="card">
+      <div class="card-icon">⭐</div>
+      <h3>收藏与关注</h3>
+      <p>将本页加入浏览器书签或笔记工具，便于后续直接调取。持续关注内容变化时，可定期浏览「提示区」与「FAQ 摘要」。</p>
+      <div style="margin-top: 0.5rem;">
+        <span class="tag">书签</span>
+        <span class="tag">稍后读</span>
+        <span class="tag">跟踪</span>
+      </div>
+      <p class="text-small" style="color: #2e6a72; margin-top: 0.5rem;">建议每 2–4 周回访，了解是否有新增信息板块。</p>
+    </div>
+
+    <!-- 卡片 3：使用场景 -->
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <h3>反复访问场景</h3>
+      <p>日常浏览、信息核对、临时参考、与其他资料对照。通过目录卡片和提示区可减少重复查找时间。</p>
+      <div style="margin-top: 0.5rem;">
+        <span class="tag">日常</span>
+        <span class="tag">核对</span>
+        <span class="tag">对照</span>
+      </div>
+      <p class="text-small" style="color: #2e6a72; margin-top: 0.5rem;">直接定位到所需分类，保持浏览连贯性。</p>
+    </div>
+
+    <!-- 卡片 4：信息层次说明 -->
+    <div class="card">
+      <div class="card-icon">🧩</div>
+      <h3>相关信息区</h3>
+      <p>页面下方汇总了常见问题与短提示，覆盖部分导航及使用注意点。适合在访问前后快速扫读。</p>
+      <div style="margin-top: 0.5rem;">
+        <span class="tag">FAQ</span>
+        <span class="tag">注意事项</span>
+        <span class="tag">链接</span>
+      </div>
+      <p class="text-small" style="color: #2e6a72; margin-top: 0.5rem;">信息密度适中，便于随时查阅。</p>
+    </div>
+  </div>
+
+  <!-- 提示区（强调再次访问与收藏） -->
+  <div class="info-block">
+    <strong>📌 再次访问提示</strong><br>
+    • 若你之前浏览过相关内容，可以直接从「FAQ 摘要」或下方卡片开始。<br>
+    • 建议将本页加入浏览器收藏夹或笔记应用，方便后续直接打开。<br>
+    • 页面结构和参考链接会保持相对稳定，若有更新将在提示区标注。<br>
+    • 如需直接访问主站，可点击句子中的 <a href="https://portal-web-ca28.com" class="highlight-link">加拿大28</a> 超链接，或在浏览器地址栏输入域名。
+  </div>
+
+  <!-- FAQ 摘要 + 相关信息混合区 (知识库入口感) -->
+  <h2>❓ FAQ 摘要 · 相关信息</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+    <div style="flex: 1 1 280px;">
+      <div class="faq-mini">
+        <p><span class="faq-q">Q：</span><span class="faq-a">如何再次快速定位到之前看过的内容？</span></p>
+        <p style="padding-left: 0.3rem;">可使用浏览器查找功能（Ctrl+F / Cmd+F）搜索关键词，或通过上方目录卡片跳转。</p>
+      </div>
+      <div class="faq-mini">
+        <p><span class="faq-q">Q：</span><span class="faq-a">页面内容会经常变化吗？</span></p>
+        <p style="padding-left: 0.3rem;">核心说明与卡片框架保持相对稳定，提示区和 FAQ 可能根据反馈微调。</p>
+      </div>
+    </div>
+    <div style="flex: 1 1 240px;">
+      <div class="info-block" style="background: #e6f2f5; border-left-color: #4ba49f; margin: 0;">
+        <strong>📎 相关信息</strong><br>
+        • 保持浏览器书签同步<br>
+        • 关注内容更新节奏<br>
+        • 合理利用标签分类<br>
+        • 可配合笔记工具使用
+      </div>
+      <div style="margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.4rem;">
+        <span class="btn-outline">📑 收藏本页</span>
+        <span class="btn-outline">🔖 复制链接</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分隔线 + 简短补充 -->
+  <hr>
+  <p style="font-size: 0.95rem; color: #1e555f; max-width: 720px; margin: 0.2rem 0 0.6rem;">
+    本知识库入口为持续访问<a href="https://portal-web-ca28.com" class="highlight-link">加拿大28</a>相关资源提供结构化引导。页面设计以信息清晰和重复使用便利性为优先，无过度承诺内容。
+  </p>
+
+  <!-- footer 区域 -->
+  <div class="footer-note">
+    信息聚合 · 知识库入口式页面 · 更新日志见提示区
+  </div>
+
+</div>
+</body>
+</html>
